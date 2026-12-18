@@ -742,7 +742,7 @@ function flushdns {
 ## Shows DNS Servers ##
 function showdns {
     Get-DnsClientServerAddress | 
-    Where-Object { $_.InterfaceAlias -like "Wi-Fi" } | 
+    Where-Object { $_.InterfaceAlias -like "WiFi" } | 
     Select-Object @{ Name = 'InterfaceIndex';
         Expression = { [string]$_.InterfaceIndex }},
         @{ Name = 'AddressFamily'; 
