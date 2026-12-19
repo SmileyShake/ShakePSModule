@@ -681,7 +681,7 @@ function TryPoshTheme {
     if (( -not $FZFThemePath ) -or ( $OmpTheme -eq "" )) {
         Write-Host "$OmpTheme not found." -ForegroundColor Red
         Write-Host "Select another Oh-My-Posh Theme." -ForegroundColor DarkYellow
-        ChangePoshTheme        
+        TryPoshTheme        
     }
     oh-my-posh init pwsh --config $OmpThemePath | Invoke-Expression
     return
