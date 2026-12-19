@@ -677,7 +677,7 @@ function TryPoshTheme {
         Write-Host "No theme selected." -ForegroundColor DarkRed
         return
     }
-    $OmpThemePath = Join-Path $OmpThemeLocation $OmpTheme
+    $OmpThemePath = Join-Path $ThemePath $OmpTheme
     if (( -not $FZFThemePath ) -or ( $OmpTheme -eq "" )) {
         Write-Host "$OmpTheme not found." -ForegroundColor Red
         Write-Host "Select another Oh-My-Posh Theme." -ForegroundColor DarkYellow
