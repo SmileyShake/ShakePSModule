@@ -672,18 +672,18 @@ function Clear-GlobalAppVariables {
 # Try Oh-My-Posh Theme
 function TryPoshTheme {
     $ThemePath = "C:\Users\Shake\Documents\PowerShell\OhMyPosh\themes"
-    $NewTheme = Get-ChildItem "$ThemePath" | Select-Object Name | fzf
-    if ( -not $NewTheme ) {
+    $OmpTheme = Get-ChildItem "$ThemePath" | Select-Object Name | fzf
+    if ( -not $OmpTheme ) {
         Write-Host "No theme selected." -ForegroundColor DarkRed
         return
     }
-    $OmpThemePath = Join-Path $ThemePath $OmpTheme
+    $FZFThemePath = Join-Path $ThemePath $OmpTheme
     if (( -not $FZFThemePath ) -or ( $OmpTheme -eq "" )) {
         Write-Host "$OmpTheme not found." -ForegroundColor Red
         Write-Host "Select another Oh-My-Posh Theme." -ForegroundColor DarkYellow
         TryPoshTheme        
     }
-    oh-my-posh init pwsh --config $OmpThemePath | Invoke-Expression
+    oh-my-posh init pwsh --config $FZFThemePath | Invoke-Expression
     return
 }
 
