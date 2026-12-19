@@ -673,7 +673,7 @@ function Clear-GlobalAppVariables {
 function SetOmpTheme {
     param ()
     [string] $OmpTheme 
-    $OmpThemeLocation = "C:\Program Files\WindowsApps\ohmyposh.cli_33.4.2.0_x64__96v55e8n804z4\themes"
+    $OmpThemeLocation = "C:\Users\Shake\Documents\PowerShell\OhMyPosh\themes"
     $OmpThemePath = Join-Path $OmpThemeLocation $OmpTheme
     $FZFThemePath = Test-Path $OmpThemePath
     if (( -not $FZFThemePath ) -or ( $OmpTheme -eq "" )) {
@@ -686,7 +686,7 @@ function SetOmpTheme {
 }
 
 function ChangePoshTheme {
-    $ThemePath = "C:\Program Files\WindowsApps\ohmyposh.cli_33.4.2.0_x64__96v55e8n804z4\themes"
+    $ThemePath = "C:\Users\Shake\Documents\PowerShell\OhMyPosh\themes"
     $NewTheme = Get-ChildItem "$ThemePath" | Select-Object Name | fzf
     if ( -not $NewTheme ) {
         Write-Host "No theme selected." -ForegroundColor DarkRed
